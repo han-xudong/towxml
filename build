@@ -172,7 +172,7 @@ class Build{
         let markdownIndexStr;
         if(!config.highlight.length){
             markdownIndexStr = fs.readFileSync(markdownIndex,'utf8');
-            markdownIndexStr = markdownIndexStr.replace(/hljs =/g,'\/\/ hljs =');
+            markdownIndexStr = markdownIndexStr.replace(/(^|\n)([ \t]*)(?!\/\/)(hljs =)/g,'$1$2// $3');
             fs.writeFileSync(markdownIndex,markdownIndexStr);
         };
 
